@@ -1,6 +1,13 @@
-{
+{pkgs, ...}: {
   programs.waybar = {
     enable = true;
+    # Backport https://github.com/Alexays/Waybar/pull/5121 until nixpkgs has 0.16.
+    # A disappearing power-supply device must not abort the battery worker.
+    package = pkgs.waybar.overrideAttrs (old: {
+      patches = (old.patches or []) ++ pkgs.lib.optional
+        (pkgs.lib.versionOlder old.version "0.16.0")
+        ./battery-hotplug.patch;
+    });
     style = ./style.css;
     settings = {
       mainbar = {
