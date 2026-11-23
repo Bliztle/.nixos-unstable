@@ -23,6 +23,7 @@ in
     playwright-mcp
     context7-mcp
     mcp-nixos
+    bubblewrap # Sandbox tool
 
     # C
     gcc
