@@ -400,7 +400,7 @@ in
         {
           output = "desc:Lenovo Group Limited P27q-20 V909LNVD";
           mode = "2560x1440@60";
-          position = "4778x0";
+          position = "2218x0";
           scale = 1;
         }
         {
