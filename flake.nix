@@ -9,6 +9,8 @@
     nixvim.url = "github:nix-community/nixvim";
 
     tapaal.url = "github:bliztle/tapaal-nix";
+    # TODO: Check if this is still needed for chatgpt. Unstable has been updated.
+    #       DO NOT CHANGE YET. Need to ensure we keep current project state.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

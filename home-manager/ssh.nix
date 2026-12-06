@@ -40,12 +40,6 @@
         User = "nixos";
         ForwardAgent = true;
       };
-      "manfred" = {
-        HostName = "manfred.datalogi.net";
-        User = "manfred";
-        ForwardAgent = true;
-        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
-      };
     };
   };
 }

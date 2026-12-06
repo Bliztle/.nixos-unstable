@@ -3,11 +3,11 @@
   programs.nixvim = {
     extraPlugins = with pkgs.vimPlugins; [
       (Coqtail.overrideAttrs (old: {
-        # Coqtail 1.10 warns when its Python backend is disabled, even when
+        # Coqtail warns when its Python backend is disabled, even when
         # only its syntax, indentation and text objects are wanted for LSP.
         postPatch = (old.postPatch or "") + ''
           substituteInPlace ftplugin/coq.vim \
-            --replace-fail 'if !g:coqtail_supported' 'if 0'
+            --replace-fail $'else\n  call coqtail#util#warn(' $'elseif 0\n  call coqtail#util#warn('
         '';
       }))
       coq-lsp-nvim

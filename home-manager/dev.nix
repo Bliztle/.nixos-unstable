@@ -18,6 +18,7 @@ in
   home.packages = with pkgs; [
     android-studio
     android-tools
+    cloudflared
 
     # MCPs
     playwright-mcp
