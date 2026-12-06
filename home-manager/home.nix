@@ -48,7 +48,17 @@
   home.packages = with pkgs; [
     # Applications
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
-    discord
+    (discord.override {
+      # Discord 1.0.171 needs its bundled module directory on the JS search path.
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          info="$out/opt/Discord/resources/build_info.json"
+          ${pkgs.jq}/bin/jq --arg root "$out/opt/Discord/modules" \
+            '. + {disableUpdater: true, localModulesRoot: $root}' "$info" > "$info.tmp"
+          mv "$info.tmp" "$info"
+        '';
+      });
+    })
     firefox
     herdr
     jellyfin-media-player
