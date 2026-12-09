@@ -88,10 +88,10 @@ in
             javascript = eslintFormat;
             javascriptreact = eslintFormat;
             typescript = eslintFormat // {
-              exclude = [ "ts_ls" ];
+              exclude = [ "tsc" ];
             };
             typescriptreact = eslintFormat // {
-              exclude = [ "ts_ls" ];
+              exclude = [ "tsc" ];
             };
             svelte = eslintFormat // {
               exclude = [ "svelte" ];
@@ -126,7 +126,7 @@ in
             ];
           };
           nil_ls.enable = true; # Lua
-          ts_ls.enable = true; # Typescript
+          tsc.enable = true; # Native TypeScript language server
           eslint = {
             enable = true; # Eslint
             filetypes = [
