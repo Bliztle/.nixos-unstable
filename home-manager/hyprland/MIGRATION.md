@@ -16,9 +16,8 @@ disables the monitor rules and imposes no assignments.
 
 The Framework Hyprland session intentionally does not yet reproduce every part
 of the Sway/SwayFX configuration:
-- Corne, Glove80, touchscreen, and stylus overrides are deferred until their
-  exact names can be collected from `hyprctl devices`. Only global keyboard and
-  touchpad settings are included initially.
+- Corne, Glove80, and stylus overrides are deferred. The ELAN touchscreen is
+  mapped to the ASUS MB14AHD whenever the portable display is connected.
 - The custom LIFO `sway-stack` push/pop behavior is not ported. No special
   workspace approximation is included.
 - Sway's stacking layout and `Mod+S` are not ported because hy3 provides tab

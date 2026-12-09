@@ -6,6 +6,7 @@
 }:
 let
   lua = lib.generators.mkLuaInline;
+  portableMonitor = "desc:ASUSTek COMPUTER INC ASUS MB14AHD R2LMTF057922";
   wallpaper = ../config/wallpapers/inactive/purple/purple_sunset.jpg;
 
   bind = keys: action: {
@@ -151,6 +152,19 @@ in
     configType = "lua";
     extraConfig = ''
       dofile("${./workspace-placement.lua}").setup(hl)
+
+      -- Touch devices need the connector name, which can change when docking.
+      local function mapPortableTouch()
+        local monitor = hl.get_monitor("${portableMonitor}")
+        hl.device({
+          name = "elan-touchscreen",
+          enabled = monitor ~= nil,
+          output = monitor and monitor.name or "",
+        })
+      end
+      hl.on("monitor.layout_changed", mapPortableTouch)
+      hl.on("hyprland.start", mapPortableTouch)
+      hl.on("config.reloaded", mapPortableTouch)
     '';
     systemd.enable = false;
 
@@ -361,7 +375,7 @@ in
           scale = 1.33;
         }
         {
-          output = "desc:ASUSTek COMPUTER INC ASUS MB14AHD R2LMTF057922";
+          output = portableMonitor;
           mode = "1920x1080";
           position = "4560x1440";
           scale = 1;
