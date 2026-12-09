@@ -31,12 +31,22 @@ in
       severity_sort = true;
       float.source = "if_many";
     };
-    lsp.inlayHints.enable = true;
     filetype.extension = {
       fga = "fga";
       openfga = "fga";
     };
     autoCmd = [
+      {
+        event = "FileType";
+        desc = "Show inlay hints only in Haskell and Lean buffers";
+        callback.__raw = ''
+          function(args)
+            local ft = args.match
+            local enabled = ft == "haskell" or ft == "lhaskell" or ft == "lean"
+            vim.lsp.inlay_hint.enable(enabled, { bufnr = args.buf })
+          end
+        '';
+      }
       {
         event = "FileType";
         pattern = "fga";
