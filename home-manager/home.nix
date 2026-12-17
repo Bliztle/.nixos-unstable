@@ -60,6 +60,7 @@
       });
     })
     firefox
+    chromium
     herdr
     jellyfin-media-player
     libreoffice-qt # Temporarily removed as it could not build
