@@ -180,7 +180,27 @@ in
               client.server_capabilities.documentFormattingProvider = false
             '';
           };
-          tinymist.enable = true; # Typst
+          tinymist = {
+            enable = true;
+            extraOptions = {
+              # Stop at the nearest main.typ or Git boundary.
+              root_markers = [ [ "main.typ" ".git" ] ];
+              # Compile chapters in the context of the main document.
+              on_init.__raw = ''
+                function(client)
+                  if not client.root_dir then return end
+                  local main = vim.fs.joinpath(client.root_dir, "main.typ")
+                  if vim.fn.filereadable(main) == 1 then
+                    client:exec_cmd({
+                      title = "Pin Typst main",
+                      command = "tinymist.pinMain",
+                      arguments = { main },
+                    })
+                  end
+                end
+              '';
+            };
+          };
           # basedpyright.enable = true; # Python
           pyrefly.enable = true; # Python
           # rust_analyzer = {
