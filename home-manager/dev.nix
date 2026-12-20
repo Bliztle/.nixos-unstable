@@ -59,9 +59,8 @@ in
     postgresql
     # Prolog
     swi-prolog
-    # Rocq. Wrap the compiler and language server
-    # together so both can find the matching standard library and OCaml plugins.
-    (rocqPackages.rocq-core.withPackages (rocqPkgs: [
+    # coq-lsp supports Rocq through 9.1. Keep the compiler, stdlib and LSP together.
+    (rocqPackages_9_1.rocq-core.withPackages (rocqPkgs: [
       rocqPkgs.stdlib
       rocqPkgs.coq-lsp
     ]))

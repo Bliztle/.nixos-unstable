@@ -1,7 +1,6 @@
 {
   pkgs,
   stablePkgs,
-  inputs,
   conf,
   lib,
   ...
@@ -47,7 +46,7 @@
 
   home.packages = with pkgs; [
     # Applications
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
+    chatgpt
     (discord.override {
       # Discord 1.0.171 needs its bundled module directory on the JS search path.
       unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
